@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datenschutzerklärung | Premium Vaperstore</title>
+    <!-- FontAwesome für Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --accent-color: #39ff14; /* Neongrün */
+            --text-color: #ffffff;
+            --text-muted: #a0a0a0;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER & NAVI --- */
+        header {
+            background-color: rgba(18, 18, 18, 0.95);
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .nav-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .btn-back {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- CONTENT AREA --- */
+        main {
+            flex: 1;
+            max-width: 800px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .datenschutz-container {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #2a2a2a;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin: 25px 0 10px 0;
+            border-bottom: 1px solid #2a2a2a;
+            padding-bottom: 5px;
+        }
+
+        p {
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            color: var(--text-muted);
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        a:hover {
+            opacity: 0.8;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0b0b0b;
+            padding: 25px 20px;
+            text-align: center;
+            border-top: 1px solid #2a2a2a;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .datenschutz-container {
+                padding: 25px 20px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                Premium <span>Vaperstore</span>
+            </a>
+            <a href="index.html" class="btn-back">
+                <i class="fa-solid fa-arrow-left"></i> Zurück zur Startseite
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <div class="datenschutz-container">
+            <h1>Datenschutzerklärung</h1>
+
+            <h2>1. Allgemeine Hinweise</h2>
+            <p>Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können.</p>
+
+            <h2>2. Verantwortliche Stelle</h2>
+            <p>Die verantwortliche Stelle für die Datenverarbeitung auf dieser Website ist:</p>
+            <p><strong>Premium Vaperstore</strong><br>
+            Cetin Carli<br>
+            Breite Techt 10<br>
+            57439 Attendorn</p>
+            <p>Telefon: <a href="tel:015906269070">015906269070</a><br>
+            E-Mail: <a href="mailto:info@premium-vaperstore.de">info@premium-vaperstore.de</a></p>
+
+            <h2>3. Datenerfassung auf unserer Website</h2>
+            <p><strong>Bereitstellung der Website (Server-Log-Files)</strong><br>
+            Der Provider dieser Website (GitHub Inc., über GitHub Pages) erhebt und speichert automatisch Informationen in sogenannten Server-Log-Dateien, die Ihr Browser automatisch an uns übermittelt. Dies sind:</p>
+            <ul>
+                <li>Browsertyp und Browserversion</li>
+                <li>Verwendetes Betriebssystem</li>
+                <li>Referrer URL (die zuvor besuchte Seite)</li>
+                <li>Hostname des zugreifenden Rechners (IP-Adresse)</li>
+                <li>Uhrzeit der Serveranfrage</li>
+            </ul>
+            <p>Diese Daten sind notwendig, um die Website technisch fehlerfrei bereitzustellen und die Sicherheit der Server zu gewährleisten. Die Rechtsgrundlage hierfür ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse).</p>
+
+            <p><strong>Lokale Speicherung (Altersprüfung)</strong><br>
+            Um festzustellen, ob Sie die Altersprüfung (18+) auf unserer Webseite bereits bestätigt haben, wird ein Wert im lokalen Speicher Ihres Browsers ("LocalStorage") hinterlegt. Dies verhindert, dass Sie bei jedem Seitenwechsel die Abfrage neu ausfüllen müssen. Es werden hierbei keinerlei persönliche Daten an Server übertragen.</p>
+
+            <h2>4. Ihre Rechte</h2>
+            <p>Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf:</p>
+            <ul>
+                <li>Unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten</li>
+                <li>Berichtigung oder Löschung dieser Daten</li>
+                <li>Einschränkung der Verarbeitung</li>
+                <li>Widerspruch gegen die Verarbeitung</li>
+            </ul>
+            <p>Hierzu sowie zu weiteren Fragen zum Thema Datenschutz können Sie sich jederzeit unter der im Impressum angegebenen Adresse an uns wenden. Zudem steht Ihnen ein Beschwerderecht bei der zuständigen Datenschutz-Aufsichtsbehörde zu.</p>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Premium Vaperstore Attendorn. Alle Rechte vorbehalten.</p>
+    </footer>
+
+</body>
+</html>
