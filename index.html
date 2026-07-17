@@ -194,7 +194,7 @@
             flex-wrap: wrap;
         }
 
-        /* --- INFO SEKTION (Öffnungszeiten, Kontakt, Adresse) --- */
+        /* --- INFO SEKTION --- */
         .info-section {
             max-width: 1200px;
             margin: -50px auto 60px auto;
@@ -245,7 +245,7 @@
             color: #fff;
         }
 
-        /* --- SORTIMENT SEKTION --- */
+        /* --- SORTIMENT SEKTION (Jetzt 4 Spalten auf großen Bildschirmen) --- */
         .section-title {
             text-align: center;
             margin: 80px 0 40px 0;
@@ -261,7 +261,7 @@
             margin: 0 auto 80px auto;
             padding: 0 20px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 20px;
         }
 
@@ -417,10 +417,10 @@
             </p>
         </div>
 
-        <!-- Kontakt -->
+        <!-- Inhaber & Kontakt -->
         <div class="info-card">
-            <i class="fa-solid fa-envelope"></i>
-            <h3>Direkter Draht</h3>
+            <i class="fa-solid fa-user-tie"></i>
+            <h3>Inhaber: Cetin Carli</h3>
             <p style="margin-bottom: 8px;"><strong>Telefon:</strong> <a href="tel:015906269070" style="color: #fff; text-decoration: none;">015906269070</a></p>
             <p><strong>E-Mail:</strong> <a href="mailto:info@premium-vaperstore.de" style="color: #fff; text-decoration: none;">info@premium-vaperstore.de</a></p>
             <p style="margin-top: 15px; font-size: 0.9rem;">Ruf uns bei Fragen einfach an oder schreib uns eine E-Mail!</p>
@@ -430,20 +430,29 @@
     <!-- SORTIMENT VORSCHAU -->
     <h2 class="section-title" id="sortiment">Unser <span>Sortiment vor Ort</span></h2>
     <section class="sortiment">
+        <!-- Hardware -->
         <div class="product-card">
-            <i class="fa-solid fa-joint"></i> <!-- Platzhalter Icon für Vape -->
+            <i class="fa-solid fa-mobile-screen-button"></i>
             <h4>Hardware & Kits</h4>
-            <p>Einsteigergeräte, Pod-Systeme und High-End Akkuträger bekannter Top-Marken.</p>
+            <p>Einsteigergeräte und moderne Pod-Systeme bekannter Top-Marken.</p>
         </div>
+        <!-- Liquids -->
         <div class="product-card">
             <i class="fa-solid fa-droplet"></i>
             <h4>Liquids & Aromen</h4>
             <p>Riesige Auswahl an Geschmacksrichtungen. Von fruchtig-frisch bis hin zu feinstem Tabak.</p>
         </div>
+        <!-- Einweg Vapes -->
+        <div class="product-card">
+            <i class="fa-solid fa-candy-cane"></i>
+            <h4>Einweg-Vapes</h4>
+            <p>Die unkomplizierte Lösung für unterwegs: Große Auswahl an beliebten Disposables verschiedener Brands.</p>
+        </div>
+        <!-- Zubehör -->
         <div class="product-card">
             <i class="fa-solid fa-screwdriver-wrench"></i>
             <h4>Zubehör & Coils</h4>
-            <p>Ersatz-Coils, Pods, Watte, Akkus und alles, was du für dein perfektes Dampferlebnis brauchst.</p>
+            <p>Ersatz-Coils, Pods und alles, was du für dein perfektes Dampferlebnis im Alltag brauchst.</p>
         </div>
     </section>
 
@@ -457,9 +466,8 @@
         </div>
     </footer>
 
-    <!-- JAVASCRIPT FÜR ALTERSABFRAGE & SPEICHERUNG -->
+    <!-- JAVASCRIPT FÜR ALTERSABFRAGE & SPEICHERUNG (KORRIGIERT) -->
     <script>
-        // Prüfen, ob der Nutzer das Alter bereits bestätigt hat (damit es nicht bei jedem Klick nervt)
         window.onload = function() {
             if (localStorage.getItem('age_verified') === 'true') {
                 document.getElementById('age-verify-overlay').style.display = 'none';
@@ -468,12 +476,9 @@
 
         function verifyAge(isOfAge) {
             if (isOfAge) {
-                // Entscheidung im Browser-Speicher merken
                 localStorage.setItem('age_verified', 'true');
-                document.getElementById('age-verify-overlay').style.fadeOut = "slow"; // Optischer Effekt
                 document.getElementById('age-verify-overlay').style.display = 'none';
             } else {
-                // Weiterleitung auf Google, wenn unter 18
                 window.location.href = "https://www.google.de";
             }
         }
