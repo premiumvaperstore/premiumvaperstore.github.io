@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Vaperstore | Dein Vape Shop in Attendorn</title>
+    <!-- FontAwesome für schicke Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- BASICS & FARBEN --- */
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --accent-color: #39ff14; /* Neongrün */
+            --text-color: #ffffff;
+            --text-muted: #a0a0a0;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- 18+ ALTERSPRÜFUNG --- */
+        #age-verify-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 10, 10, 0.98);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .age-box {
+            background-color: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.2);
+        }
+
+        .age-box i {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .age-box h2 {
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .age-box p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .age-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background-color: #2ecc0b;
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: #333;
+            color: #fff;
+        }
+
+        .btn-secondary:hover {
+            background-color: #444;
+        }
+
+        /* --- HEADER & NAVI --- */
+        header {
+            background-color: rgba(18, 18, 18, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- HERO SEKTION --- */
+        .hero {
+            padding: 100px 20px;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a301a 0%, var(--bg-color) 70%);
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 span {
+            color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* --- INFO SEKTION (Öffnungszeiten, Kontakt, Adresse) --- */
+        .info-section {
+            max-width: 1200px;
+            margin: -50px auto 60px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .info-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #2a2a2a;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        .info-card i {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .info-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .info-card p, .info-card table {
+            color: var(--text-muted);
+            width: 100%;
+        }
+
+        .info-card table td {
+            padding: 5px 0;
+        }
+
+        .info-card table td:last-child {
+            text-align: right;
+            color: #fff;
+        }
+
+        /* --- SORTIMENT SEKTION --- */
+        .section-title {
+            text-align: center;
+            margin: 80px 0 40px 0;
+            font-size: 2rem;
+        }
+
+        .section-title span {
+            color: var(--accent-color);
+        }
+
+        .sortiment {
+            max-width: 1200px;
+            margin: 0 auto 80px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+            transition: 0.3s;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .product-card:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 5px 15px rgba(57, 255, 20, 0.1);
+        }
+
+        .product-card i {
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .product-card h4 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .product-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0b0b0b;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #2a2a2a;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            margin-top: 15px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- RESPONSIVE ANPASSUNGEN --- */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .info-section {
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 18+ ALTERSVERIFIZIERUNG OVERLAY -->
+    <div id="age-verify-overlay">
+        <div class="age-box">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <h2>Altersprüfung</h2>
+            <p>Um unsere Seite besuchen zu dürfen, musst du mindestens 18 Jahre alt sein. Bist du volljährig?</p>
+            <div class="age-buttons">
+                <button class="btn btn-primary" onclick="verifyAge(true)">Ja, ich bin 18+</button>
+                <button class="btn btn-secondary" onclick="verifyAge(false)">Nein</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-cloud"></i> Premium <span>Vaperstore</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#sortiment">Sortiment</a></li>
+                    <li><a href="#kontakt">Kontakt & Infos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <h1>Premium <span>Vaperstore</span></h1>
+        <p>Dein kompetenter Ansprechpartner für E-Zigaretten, Liquids und Zubehör in Attendorn. Qualität und Beratung stehen bei uns an erster Stelle.</p>
+        <div class="hero-buttons">
+            <a href="https://maps.google.com/?q=Breite+Techt+10,+57439+Attendorn" target="_blank" class="btn btn-primary">
+                <i class="fa-solid fa-location-dot"></i> Route berechnen
+            </a>
+            <a href="tel:015906269070" class="btn btn-secondary">
+                <i class="fa-solid fa-phone"></i> Jetzt anrufen
+            </a>
+        </div>
+    </section>
+
+    <!-- INFO SEKTION -->
+    <section class="info-section" id="kontakt">
+        <!-- Öffnungszeiten -->
+        <div class="info-card">
+            <i class="fa-regular fa-clock"></i>
+            <h3>Öffnungszeiten</h3>
+            <table>
+                <tr>
+                    <td>Mo. - Fr.</td>
+                    <td>11:00 - 19:00 Uhr</td>
+                </tr>
+                <tr>
+                    <td>Samstag</td>
+                    <td>11:00 - 18:00 Uhr</td>
+                </tr>
+                <tr>
+                    <td>Sonntag</td>
+                    <td>Geschlossen</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Adresse -->
+        <div class="info-card">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <h3>Hier findest du uns</h3>
+            <p><strong>Premium Vaperstore</strong></p>
+            <p>Breite Techt 10</p>
+            <p>57439 Attendorn</p>
+            <p style="margin-top: 10px;">
+                <a href="https://maps.google.com/?q=Breite+Techt+10,+57439+Attendorn" target="_blank" style="color: var(--accent-color); text-decoration: none;">
+                    Auf Google Maps anzeigen &rarr;
+                </a>
+            </p>
+        </div>
+
+        <!-- Kontakt -->
+        <div class="info-card">
+            <i class="fa-solid fa-envelope"></i>
+            <h3>Direkter Draht</h3>
+            <p style="margin-bottom: 8px;"><strong>Telefon:</strong> <a href="tel:015906269070" style="color: #fff; text-decoration: none;">015906269070</a></p>
+            <p><strong>E-Mail:</strong> <a href="mailto:info@premium-vaperstore.de" style="color: #fff; text-decoration: none;">info@premium-vaperstore.de</a></p>
+            <p style="margin-top: 15px; font-size: 0.9rem;">Ruf uns bei Fragen einfach an oder schreib uns eine E-Mail!</p>
+        </div>
+    </section>
+
+    <!-- SORTIMENT VORSCHAU -->
+    <h2 class="section-title" id="sortiment">Unser <span>Sortiment vor Ort</span></h2>
+    <section class="sortiment">
+        <div class="product-card">
+            <i class="fa-solid fa-joint"></i> <!-- Platzhalter Icon für Vape -->
+            <h4>Hardware & Kits</h4>
+            <p>Einsteigergeräte, Pod-Systeme und High-End Akkuträger bekannter Top-Marken.</p>
+        </div>
+        <div class="product-card">
+            <i class="fa-solid fa-droplet"></i>
+            <h4>Liquids & Aromen</h4>
+            <p>Riesige Auswahl an Geschmacksrichtungen. Von fruchtig-frisch bis hin zu feinstem Tabak.</p>
+        </div>
+        <div class="product-card">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <h4>Zubehör & Coils</h4>
+            <p>Ersatz-Coils, Pods, Watte, Akkus und alles, was du für dein perfektes Dampferlebnis brauchst.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Premium Vaperstore Attendorn. Alle Rechte vorbehalten.</p>
+        <p style="margin-top: 5px; font-size: 0.8rem; color: #555;">Abgabe von E-Zigaretten und Zubehör erst ab 18 Jahren.</p>
+        <div class="footer-links">
+            <a href="impressum.html">Impressum</a> | 
+            <a href="datenschutz.html">Datenschutzerklärung</a>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FÜR ALTERSABFRAGE & SPEICHERUNG -->
+    <script>
+        // Prüfen, ob der Nutzer das Alter bereits bestätigt hat (damit es nicht bei jedem Klick nervt)
+        window.onload = function() {
+            if (localStorage.getItem('age_verified') === 'true') {
+                document.getElementById('age-verify-overlay').style.display = 'none';
+            }
+        };
+
+        function verifyAge(isOfAge) {
+            if (isOfAge) {
+                // Entscheidung im Browser-Speicher merken
+                localStorage.setItem('age_verified', 'true');
+                document.getElementById('age-verify-overlay').style.fadeOut = "slow"; // Optischer Effekt
+                document.getElementById('age-verify-overlay').style.display = 'none';
+            } else {
+                // Weiterleitung auf Google, wenn unter 18
+                window.location.href = "https://www.google.de";
+            }
+        }
+    </script>
+</body>
+</html>
