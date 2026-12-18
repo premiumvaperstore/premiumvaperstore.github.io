@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -11,7 +12,7 @@
         :root {
             --bg-color: #121212;
             --card-bg: #1e1e1e;
-            --accent-color: #39ff14; /* Neongrün */
+            --accent-color: #39ff14;
             --text-color: #ffffff;
             --text-muted: #a0a0a0;
             --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -245,7 +246,7 @@
             color: #fff;
         }
 
-        /* --- SORTIMENT SEKTION (Jetzt 4 Spalten auf großen Bildschirmen) --- */
+        /* --- SORTIMENT SEKTION --- */
         .section-title {
             text-align: center;
             margin: 80px 0 40px 0;
@@ -327,9 +328,11 @@
                 flex-direction: column;
                 gap: 15px;
             }
+
             .hero h1 {
                 font-size: 2.2rem;
             }
+
             .info-section {
                 margin-top: 20px;
             }
@@ -375,7 +378,7 @@
             <a href="https://maps.google.com/?q=Breite+Techt+10,+57439+Attendorn" target="_blank" class="btn btn-primary">
                 <i class="fa-solid fa-location-dot"></i> Route berechnen
             </a>
-            <a href="tel:015906269070" class="btn btn-secondary">
+            <a href="tel:027226589465" class="btn btn-secondary">
                 <i class="fa-solid fa-phone"></i> Jetzt anrufen
             </a>
         </div>
@@ -383,6 +386,7 @@
 
     <!-- INFO SEKTION -->
     <section class="info-section" id="kontakt">
+
         <!-- Öffnungszeiten -->
         <div class="info-card">
             <i class="fa-regular fa-clock"></i>
@@ -421,33 +425,45 @@
         <div class="info-card">
             <i class="fa-solid fa-user-tie"></i>
             <h3>Inhaber: Cetin Carli</h3>
-            <p style="margin-bottom: 8px;"><strong>Telefon:</strong> <a href="tel:015906269070" style="color: #fff; text-decoration: none;">015906269070</a></p>
-            <p><strong>E-Mail:</strong> <a href="mailto:info@premium-vaperstore.de" style="color: #fff; text-decoration: none;">info@premium-vaperstore.de</a></p>
-            <p style="margin-top: 15px; font-size: 0.9rem;">Ruf uns bei Fragen einfach an oder schreib uns eine E-Mail!</p>
+            <p style="margin-bottom: 8px;">
+                <strong>Telefon:</strong>
+                <a href="tel:027226589465" style="color: #fff; text-decoration: none;">027226589465</a>
+            </p>
+            <p>
+                <strong>E-Mail:</strong>
+                <a href="mailto:info@premium-vaperstore.de" style="color: #fff; text-decoration: none;">info@premium-vaperstore.de</a>
+            </p>
+            <p style="margin-top: 15px; font-size: 0.9rem;">
+                Ruf uns bei Fragen einfach an oder schreib uns eine E-Mail!
+            </p>
         </div>
     </section>
 
     <!-- SORTIMENT VORSCHAU -->
     <h2 class="section-title" id="sortiment">Unser <span>Sortiment vor Ort</span></h2>
     <section class="sortiment">
+
         <!-- Hardware -->
         <div class="product-card">
             <i class="fa-solid fa-mobile-screen-button"></i>
             <h4>Hardware & Kits</h4>
             <p>Einsteigergeräte und moderne Pod-Systeme bekannter Top-Marken.</p>
         </div>
+
         <!-- Liquids -->
         <div class="product-card">
             <i class="fa-solid fa-droplet"></i>
             <h4>Liquids & Aromen</h4>
             <p>Riesige Auswahl an Geschmacksrichtungen. Von fruchtig-frisch bis hin zu feinstem Tabak.</p>
         </div>
+
         <!-- Einweg Vapes -->
         <div class="product-card">
             <i class="fa-solid fa-candy-cane"></i>
             <h4>Einweg-Vapes</h4>
             <p>Die unkomplizierte Lösung für unterwegs: Große Auswahl an beliebten Disposables verschiedener Brands.</p>
         </div>
+
         <!-- Zubehör -->
         <div class="product-card">
             <i class="fa-solid fa-screwdriver-wrench"></i>
@@ -459,14 +475,16 @@
     <!-- FOOTER -->
     <footer>
         <p>&copy; 2026 Premium Vaperstore Attendorn. Alle Rechte vorbehalten.</p>
-        <p style="margin-top: 5px; font-size: 0.8rem; color: #555;">Abgabe von E-Zigaretten und Zubehör erst ab 18 Jahren.</p>
+        <p style="margin-top: 5px; font-size: 0.8rem; color: #555;">
+            Abgabe von E-Zigaretten und Zubehör erst ab 18 Jahren.
+        </p>
         <div class="footer-links">
-            <a href="impressum.html">Impressum</a> | 
+            <a href="impressum.html">Impressum</a> |
             <a href="datenschutz.html">Datenschutzerklärung</a>
         </div>
     </footer>
 
-    <!-- JAVASCRIPT FÜR ALTERSABFRAGE & SPEICHERUNG (KORRIGIERT) -->
+    <!-- JAVASCRIPT FÜR ALTERSABFRAGE & SPEICHERUNG -->
     <script>
         window.onload = function() {
             if (localStorage.getItem('age_verified') === 'true') {
@@ -482,6 +500,10 @@
                 window.location.href = "https://www.google.de";
             }
         }
+    </script>
+</body>
+</html>
+```
     </script>
 </body>
 </html>
